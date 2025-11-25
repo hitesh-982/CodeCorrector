@@ -1,0 +1,52 @@
+[
+  {
+    "buggy": "def calculate_average(numbers):\n    total = 0\n    for num in numbers:\n        total += num\n    return total / len(numbers)\n\nresult = calculate_average([])\nprint(result)",
+    "fixed": "def calculate_average(numbers):\n    if not numbers:\n        return 0\n    total = 0\n    for num in numbers:\n        total += num\n    return total / len(numbers)\n\nresult = calculate_average([])\nprint(result)",
+    "explanation": "Added a check for empty list to prevent ZeroDivisionError. Returns 0 when the list is empty instead of attempting division by zero."
+  },
+  {
+    "buggy": "def find_max(numbers):\n    max_num = numbers[0]\n    for i in range(len(numbers)):\n        if numbers[i] > max_num:\n            max_num = numbers[i]\n    return max_num\n\nresult = find_max([])\nprint(result)",
+    "fixed": "def find_max(numbers):\n    if not numbers:\n        return None\n    max_num = numbers[0]\n    for i in range(len(numbers)):\n        if numbers[i] > max_num:\n            max_num = numbers[i]\n    return max_num\n\nresult = find_max([])\nprint(result)",
+    "explanation": "Added a check for empty list to prevent IndexError when accessing numbers[0]. Returns None for empty lists."
+  },
+  {
+    "buggy": "def get_user_name(user_dict):\n    return user_dict['name']\n\nuser = {'age': 25}\nname = get_user_name(user)\nprint(name)",
+    "fixed": "def get_user_name(user_dict):\n    return user_dict.get('name', 'Unknown')\n\nuser = {'age': 25}\nname = get_user_name(user)\nprint(name)",
+    "explanation": "Used .get() method with a default value instead of direct key access to prevent KeyError when 'name' key doesn't exist."
+  },
+  {
+    "buggy": "def divide_numbers(a, b):\n    return a / b\n\nresult = divide_numbers(10, 0)\nprint(result)",
+    "fixed": "def divide_numbers(a, b):\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    return a / b\n\ntry:\n    result = divide_numbers(10, 0)\n    print(result)\nexcept ValueError as e:\n    print(f\"Error: {e}\")",
+    "explanation": "Added check for division by zero and proper error handling with try-except block to prevent ZeroDivisionError."
+  },
+  {
+    "buggy": "def process_items(items):\n    for i in range(len(items) + 1):\n        print(items[i])\n\nprocess_items([1, 2, 3])",
+    "fixed": "def process_items(items):\n    for i in range(len(items)):\n        print(items[i])\n\nprocess_items([1, 2, 3])",
+    "explanation": "Fixed off-by-one error in range. Changed range(len(items) + 1) to range(len(items)) to prevent IndexError."
+  },
+  {
+    "buggy": "def read_file(filename):\n    file = open(filename, 'r')\n    content = file.read()\n    return content\n\ndata = read_file('data.txt')\nprint(data)",
+    "fixed": "def read_file(filename):\n    try:\n        with open(filename, 'r') as file:\n            content = file.read()\n        return content\n    except FileNotFoundError:\n        return None\n\ndata = read_file('data.txt')\nif data:\n    print(data)\nelse:\n    print(\"File not found\")",
+    "explanation": "Used context manager (with statement) to ensure file is properly closed. Added error handling for FileNotFoundError."
+  },
+  {
+    "buggy": "def add_to_list(item, my_list=[]):\n    my_list.append(item)\n    return my_list\n\nlist1 = add_to_list(1)\nlist2 = add_to_list(2)\nprint(list1, list2)",
+    "fixed": "def add_to_list(item, my_list=None):\n    if my_list is None:\n        my_list = []\n    my_list.append(item)\n    return my_list\n\nlist1 = add_to_list(1)\nlist2 = add_to_list(2)\nprint(list1, list2)",
+    "explanation": "Fixed mutable default argument bug. Changed default from [] to None and create new list inside function to prevent shared state between calls."
+  },
+  {
+    "buggy": "def calculate_factorial(n):\n    if n == 0:\n        return 1\n    return n * calculate_factorial(n - 1)\n\nresult = calculate_factorial(-5)\nprint(result)",
+    "fixed": "def calculate_factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    if n == 0:\n        return 1\n    return n * calculate_factorial(n - 1)\n\ntry:\n    result = calculate_factorial(-5)\n    print(result)\nexcept ValueError as e:\n    print(f\"Error: {e}\")",
+    "explanation": "Added validation for negative input to prevent infinite recursion. Factorial is only defined for non-negative integers."
+  },
+  {
+    "buggy": "def get_first_element(items):\n    return items[0]\n\nmy_list = []\nfirst = get_first_element(my_list)\nprint(first)",
+    "fixed": "def get_first_element(items):\n    if not items:\n        return None\n    return items[0]\n\nmy_list = []\nfirst = get_first_element(my_list)\nif first is not None:\n    print(first)\nelse:\n    print(\"List is empty\")",
+    "explanation": "Added check for empty list before accessing index 0 to prevent IndexError. Returns None for empty lists."
+  },
+  {
+    "buggy": "def convert_to_int(value):\n    return int(value)\n\nresult = convert_to_int('abc')\nprint(result)",
+    "fixed": "def convert_to_int(value):\n    try:\n        return int(value)\n    except ValueError:\n        return None\n\nresult = convert_to_int('abc')\nif result is not None:\n    print(result)\nelse:\n    print(\"Invalid integer value\")",
+    "explanation": "Added try-except block to handle ValueError when converting non-numeric strings to integers. Returns None for invalid inputs."
+  }
+]
